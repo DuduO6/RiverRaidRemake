@@ -68,9 +68,7 @@ remain only in the original files under `assets/sprites`.
   stable base with UV motion instead.
 
 The processor asserts exact opposite-edge equality for grass, base water and
-all four water candidates. Inspection previews repeat the bases in 4×4 matrices:
-`tests/terrain_grass_repeat_4x4.png` and
-`tests/terrain_water_repeat_4x4.png`.
+all four water candidates.
 
 ### Shoreline
 
@@ -156,8 +154,7 @@ thickness, one hit point, score and checkpoint rules are unchanged.
 All four source conditions are preserved as processed references for future
 health rules. The current one-hit gameplay intentionally switches directly from
 the intact modular span to the two destroyed ends, opening the center without
-adding an intermediate damage state. `tests/bridge_center_repeat_preview.png`
-records a reproducible eight-module continuity check.
+adding an intermediate damage state.
 
 ## Military arcade interface
 
