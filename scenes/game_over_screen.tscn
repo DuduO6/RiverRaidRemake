@@ -1,0 +1,136 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_over_screen.gd" id="1_game_over"]
+[ext_resource type="Theme" path="res://themes/military_arcade_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/panels/game_over_panel.png" id="3_panel"]
+[ext_resource type="FontFile" path="res://assets/fonts/VT323-Regular.ttf" id="4_vt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_game_over"]
+texture = ExtResource("3_panel")
+texture_margin_left = 28.0
+texture_margin_top = 28.0
+texture_margin_right = 28.0
+texture_margin_bottom = 28.0
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+
+[node name="GameOverScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_filter = 1
+theme = ExtResource("2_theme")
+script = ExtResource("1_game_over")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0431373, 0.0784314, 0.129412, 0.76)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(760, 610)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_game_over")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 52
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 52
+theme_override_constants/margin_bottom = 42
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.541176, 0.0941176, 1)
+theme_override_font_sizes/font_size = 36
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="TitleSeparator" type="HSeparator" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+
+[node name="FinalScore" type="Label" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.952941, 0.847059, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("4_vt")
+text = "PONTUAÇÃO FINAL  0000000"
+horizontal_alignment = 1
+
+[node name="HighScore" type="Label" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.768627, 0.317647, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("4_vt")
+text = "RECORDE  0000000"
+horizontal_alignment = 1
+
+[node name="Checkpoints" type="Label" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.764706, 0.811765, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("4_vt")
+text = "CHECKPOINTS ALCANÇADOS  0"
+horizontal_alignment = 1
+
+[node name="Distance" type="Label" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.764706, 0.811765, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("4_vt")
+text = "DISTÂNCIA MÁXIMA  0 px"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/Panel/Margin/Content"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Hint" type="Label" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.764706, 0.811765, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("4_vt")
+text = "ENTER PARA JOGAR NOVAMENTE"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Restart" type="Button" parent="Center/Panel/Margin/Content/Buttons"]
+custom_minimum_size = Vector2(285, 70)
+layout_mode = 2
+focus_neighbor_right = NodePath("../Quit")
+text = "JOGAR NOVAMENTE"
+
+[node name="Quit" type="Button" parent="Center/Panel/Margin/Content/Buttons"]
+custom_minimum_size = Vector2(220, 70)
+layout_mode = 2
+focus_neighbor_left = NodePath("../Restart")
+text = "SAIR"

@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/bridge.gd" id="1_bridge"]
+[ext_resource type="PackedScene" path="res://scenes/explosion_effect.tscn" id="2_explosion"]
+[ext_resource type="Texture2D" path="res://assets/processed/bridge/bridge_left_intact.png" id="3_left_intact"]
+[ext_resource type="Texture2D" path="res://assets/processed/bridge/bridge_center_intact.png" id="4_center_intact"]
+[ext_resource type="Texture2D" path="res://assets/processed/bridge/bridge_right_intact.png" id="5_right_intact"]
+[ext_resource type="Texture2D" path="res://assets/processed/bridge/bridge_left_destroyed.png" id="6_left_destroyed"]
+[ext_resource type="Texture2D" path="res://assets/processed/bridge/bridge_right_destroyed.png" id="7_right_destroyed"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bridge"]
+size = Vector2(800, 48)
+
+[node name="Bridge" type="Area2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_bridge")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Intact" type="Node2D" parent="Visual"]
+
+[node name="LeftEnd" type="Sprite2D" parent="Visual/Intact"]
+texture_filter = 1
+texture = ExtResource("3_left_intact")
+
+[node name="Center" type="Polygon2D" parent="Visual/Intact"]
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("4_center_intact")
+
+[node name="RightEnd" type="Sprite2D" parent="Visual/Intact"]
+texture_filter = 1
+texture = ExtResource("5_right_intact")
+
+[node name="Destroyed" type="Node2D" parent="Visual"]
+visible = false
+
+[node name="LeftEnd" type="Sprite2D" parent="Visual/Destroyed"]
+texture_filter = 1
+texture = ExtResource("6_left_destroyed")
+
+[node name="RightEnd" type="Sprite2D" parent="Visual/Destroyed"]
+texture_filter = 1
+texture = ExtResource("7_right_destroyed")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bridge")
+
+[node name="ExplosionEffect" parent="." instance=ExtResource("2_explosion")]
+z_index = 20
+effect_scale = 1.15

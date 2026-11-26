@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/checkpoint_message.gd" id="1_message"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/banners/checkpoint.png" id="2_checkpoint"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/banners/extra_life.png" id="3_life"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/banners/new_record.png" id="4_record"]
+[ext_resource type="Theme" path="res://themes/military_arcade_theme.tres" id="5_theme"]
+
+[node name="CheckpointMessage" type="Control"]
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 126.0
+offset_right = 260.0
+offset_bottom = 300.0
+grow_horizontal = 2
+mouse_filter = 2
+texture_filter = 1
+theme = ExtResource("5_theme")
+script = ExtResource("1_message")
+checkpoint_texture = ExtResource("2_checkpoint")
+extra_life_texture = ExtResource("3_life")
+new_record_texture = ExtResource("4_record")
+
+[node name="Banner" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("2_checkpoint")
+expand_mode = 1
+stretch_mode = 5

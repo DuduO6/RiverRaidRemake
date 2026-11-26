@@ -1,0 +1,165 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_hud.gd" id="1_hud"]
+[ext_resource type="Theme" path="res://themes/military_arcade_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/icons/plane.png" id="3_plane"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/panels/generic_panel.png" id="4_panel"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_compact_panel"]
+texture = ExtResource("4_panel")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[node name="GameHUD" type="CenterContainer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 16.0
+offset_bottom = 88.0
+grow_horizontal = 2
+mouse_filter = 2
+texture_filter = 1
+theme = ExtResource("2_theme")
+script = ExtResource("1_hud")
+
+[node name="HUDRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="MainPanel" type="PanelContainer" parent="HUDRow"]
+custom_minimum_size = Vector2(780, 72)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_compact_panel")
+
+[node name="Margin" type="MarginContainer" parent="HUDRow/MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Content" type="HBoxContainer" parent="HUDRow/MainPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Score" type="VBoxContainer" parent="HUDRow/MainPanel/Margin/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Title" type="Label" parent="HUDRow/MainPanel/Margin/Content/Score"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.764706, 0.811765, 1)
+theme_override_font_sizes/font_size = 10
+text = "PONTOS"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="HUDRow/MainPanel/Margin/Content/Score"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "0000000"
+horizontal_alignment = 1
+
+[node name="Separator1" type="ColorRect" parent="HUDRow/MainPanel/Margin/Content"]
+custom_minimum_size = Vector2(2, 44)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.666667, 0.705882, 0.752941, 0.8)
+
+[node name="HighScore" type="VBoxContainer" parent="HUDRow/MainPanel/Margin/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Title" type="Label" parent="HUDRow/MainPanel/Margin/Content/HighScore"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.764706, 0.811765, 1)
+theme_override_font_sizes/font_size = 10
+text = "RECORDE"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="HUDRow/MainPanel/Margin/Content/HighScore"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.768627, 0.317647, 1)
+theme_override_font_sizes/font_size = 18
+text = "0000000"
+horizontal_alignment = 1
+
+[node name="Separator2" type="ColorRect" parent="HUDRow/MainPanel/Margin/Content"]
+custom_minimum_size = Vector2(2, 44)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.666667, 0.705882, 0.752941, 0.8)
+
+[node name="Lives" type="VBoxContainer" parent="HUDRow/MainPanel/Margin/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="Title" type="Label" parent="HUDRow/MainPanel/Margin/Content/Lives"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.764706, 0.811765, 1)
+theme_override_font_sizes/font_size = 10
+text = "VIDAS"
+horizontal_alignment = 1
+
+[node name="ValueRow" type="HBoxContainer" parent="HUDRow/MainPanel/Margin/Content/Lives"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Plane" type="TextureRect" parent="HUDRow/MainPanel/Margin/Content/Lives/ValueRow"]
+custom_minimum_size = Vector2(22, 26)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_filter = 1
+texture = ExtResource("3_plane")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="HUDRow/MainPanel/Margin/Content/Lives/ValueRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "3"
+vertical_alignment = 1
+
+[node name="Separator3" type="ColorRect" parent="HUDRow/MainPanel/Margin/Content"]
+custom_minimum_size = Vector2(2, 44)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.666667, 0.705882, 0.752941, 0.8)
+
+[node name="Level" type="VBoxContainer" parent="HUDRow/MainPanel/Margin/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Title" type="Label" parent="HUDRow/MainPanel/Margin/Content/Level"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.721569, 0.764706, 0.811765, 1)
+theme_override_font_sizes/font_size = 10
+text = "NÍVEL"
+horizontal_alignment = 1
+
+[node name="Value" type="Label" parent="HUDRow/MainPanel/Margin/Content/Level"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.541176, 0.0941176, 1)
+theme_override_font_sizes/font_size = 18
+text = "01"
+horizontal_alignment = 1

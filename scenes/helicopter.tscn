@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="1_base"]
+[ext_resource type="Script" path="res://scripts/helicopter.gd" id="2_helicopter"]
+[ext_resource type="Texture2D" path="res://assets/processed/helicopter/helicopter_0.png" id="3_rotor_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/helicopter/helicopter_1.png" id="4_rotor_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/helicopter/helicopter_2.png" id="5_rotor_2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_helicopter"]
+size = Vector2(72, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_helicopter"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("3_rotor_0")}, {"duration": 1.0, "texture": ExtResource("4_rotor_1")}, {"duration": 1.0, "texture": ExtResource("5_rotor_2")}],
+"loop": true,
+"name": &"rotor",
+"speed": 18.0
+}]
+
+[node name="Helicopter" instance=ExtResource("1_base")]
+script = ExtResource("2_helicopter")
+enemy_type = 1
+maximum_health = 1
+movement_speed = 220.0
+additional_vertical_speed = 0.0
+future_score_value = 60
+
+[node name="Body" parent="Visual" index="0"]
+visible = false
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_helicopter")
+animation = &"rotor"
+autoplay = "rotor"
+
+[node name="CollisionShape2D" parent="." index="1"]
+shape = SubResource("RectangleShape2D_helicopter")

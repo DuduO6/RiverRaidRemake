@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/island.gd" id="1_island"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/grass/grass_base.png" id="2_grass"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/shoreline/shoreline_horizontal.png" id="3_shore"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/vegetation/grass_tuft.png" id="4_tuft"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/vegetation/flowers.png" id="5_flowers"]
+[ext_resource type="Shader" path="res://shaders/shoreline_foam.gdshader" id="6_foam"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_foam_horizontal"]
+shader = ExtResource("6_foam")
+shader_parameter/longitudinal_axis = Vector2(1, 0)
+
+[node name="Island" type="Area2D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_island")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Land" type="Polygon2D" parent="Visual"]
+color = Color(0.16, 0.46, 0.16, 1)
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("2_grass")
+
+[node name="Shoreline" type="MeshInstance2D" parent="Visual"]
+z_index = 1
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("3_shore")
+material = SubResource("ShaderMaterial_foam_horizontal")
+
+[node name="Decorations" type="Node2D" parent="Visual"]
+z_index = 2
+
+[node name="Decoration0" type="Sprite2D" parent="Visual/Decorations"]
+texture_filter = 1
+texture = ExtResource("4_tuft")
+
+[node name="Decoration1" type="Sprite2D" parent="Visual/Decorations"]
+texture_filter = 1
+texture = ExtResource("5_flowers")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]

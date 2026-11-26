@@ -1,0 +1,29 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/explosion_effect.gd" id="1_effect"]
+[ext_resource type="Texture2D" path="res://assets/processed/explosion/explosion_0.png" id="2_frame_0"]
+[ext_resource type="Texture2D" path="res://assets/processed/explosion/explosion_1.png" id="3_frame_1"]
+[ext_resource type="Texture2D" path="res://assets/processed/explosion/explosion_2.png" id="4_frame_2"]
+[ext_resource type="Texture2D" path="res://assets/processed/explosion/explosion_3.png" id="5_frame_3"]
+[ext_resource type="Texture2D" path="res://assets/processed/explosion/explosion_4.png" id="6_frame_4"]
+[ext_resource type="Texture2D" path="res://assets/processed/explosion/explosion_5.png" id="7_frame_5"]
+[ext_resource type="Texture2D" path="res://assets/processed/explosion/explosion_6.png" id="8_frame_6"]
+[ext_resource type="Texture2D" path="res://assets/processed/explosion/explosion_7.png" id="9_frame_7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_explosion"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("2_frame_0")}, {"duration": 1.0, "texture": ExtResource("3_frame_1")}, {"duration": 1.0, "texture": ExtResource("4_frame_2")}, {"duration": 1.0, "texture": ExtResource("5_frame_3")}, {"duration": 1.0, "texture": ExtResource("6_frame_4")}, {"duration": 1.0, "texture": ExtResource("7_frame_5")}, {"duration": 1.0, "texture": ExtResource("8_frame_6")}, {"duration": 1.0, "texture": ExtResource("9_frame_7")}],
+"loop": false,
+"name": &"explode",
+"speed": 12.0
+}]
+
+[node name="ExplosionEffect" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_effect")
+
+[node name="Animation" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_explosion")
+animation = &"explode"
+autoplay = "explode"

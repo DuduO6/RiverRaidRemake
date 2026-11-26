@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio_manager.gd" id="1_audio_manager"]
+
+[node name="AudioManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_audio_manager")
+
+[node name="EnginePlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Engine"
+
+[node name="AlertPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Alerts"
+
+[node name="RefuelPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+
+[node name="UIPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"UI"

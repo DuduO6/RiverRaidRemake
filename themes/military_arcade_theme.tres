@@ -1,0 +1,72 @@
+[gd_resource type="Theme" load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/PressStart2P-Regular.ttf" id="1_press"]
+[ext_resource type="FontFile" path="res://assets/fonts/VT323-Regular.ttf" id="2_vt"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/panels/generic_panel.png" id="3_panel"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/buttons/button_normal.png" id="4_button_normal"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/buttons/button_hover.png" id="5_button_hover"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/buttons/button_pressed.png" id="6_button_pressed"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_panel"]
+texture = ExtResource("3_panel")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_button_normal"]
+texture = ExtResource("4_button_normal")
+texture_margin_left = 42.0
+texture_margin_top = 28.0
+texture_margin_right = 42.0
+texture_margin_bottom = 28.0
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_button_hover"]
+texture = ExtResource("5_button_hover")
+texture_margin_left = 42.0
+texture_margin_top = 28.0
+texture_margin_right = 42.0
+texture_margin_bottom = 28.0
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_button_pressed"]
+texture = ExtResource("6_button_pressed")
+texture_margin_left = 42.0
+texture_margin_top = 28.0
+texture_margin_right = 42.0
+texture_margin_bottom = 28.0
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[resource]
+default_font = ExtResource("2_vt")
+default_font_size = 24
+Button/colors/font_color = Color(1, 0.541176, 0.0941176, 1)
+Button/colors/font_focus_color = Color(0.45098, 0.784314, 0.239216, 1)
+Button/colors/font_hover_color = Color(0.45098, 0.784314, 0.239216, 1)
+Button/colors/font_pressed_color = Color(0.721569, 0.764706, 0.811765, 1)
+Button/colors/font_disabled_color = Color(0.282353, 0.329412, 0.388235, 1)
+Button/font_sizes/font_size = 32
+Button/fonts/font = ExtResource("2_vt")
+Button/styles/disabled = SubResource("StyleBox_button_pressed")
+Button/styles/focus = SubResource("StyleBox_button_hover")
+Button/styles/hover = SubResource("StyleBox_button_hover")
+Button/styles/normal = SubResource("StyleBox_button_normal")
+Button/styles/pressed = SubResource("StyleBox_button_pressed")
+Label/colors/font_color = Color(1, 0.952941, 0.847059, 1)
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("1_press")
+PanelContainer/styles/panel = SubResource("StyleBox_panel")

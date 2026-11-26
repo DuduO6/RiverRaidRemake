@@ -1,0 +1,228 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/menu_background.gd" id="2_background"]
+[ext_resource type="Script" path="res://scripts/ui/menu_button.gd" id="3_button"]
+[ext_resource type="Script" path="res://scripts/window_controller.gd" id="4_window"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="5_settings_menu"]
+[ext_resource type="Theme" path="res://themes/military_arcade_theme.tres" id="6_theme"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/grass/grass_base.png" id="7_grass"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/water/water_base.png" id="8_water"]
+[ext_resource type="Shader" path="res://shaders/water_current.gdshader" id="9_water_shader"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/shoreline/shoreline_left.png" id="10_left_shore"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/shoreline/shoreline_right.png" id="11_right_shore"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/vegetation/shrub.png" id="12_shrub"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/vegetation/flowers.png" id="13_flowers"]
+[ext_resource type="Texture2D" path="res://assets/processed/terrain/decorations/rock.png" id="14_rock"]
+[ext_resource type="Texture2D" path="res://assets/processed/player/player_idle.png" id="15_plane"]
+[ext_resource type="Texture2D" path="res://assets/processed/boat/boat_left.png" id="16_boat_left"]
+[ext_resource type="Texture2D" path="res://assets/processed/boat/boat_right.png" id="17_boat_right"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/menu/logo.png" id="18_logo"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/menu/start_normal.png" id="19_start_normal"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/menu/start_hover.png" id="20_start_hover"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/menu/start_pressed.png" id="21_start_pressed"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/menu/start_focus.png" id="22_start_focus"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/menu/settings_normal.png" id="23_settings_normal"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/menu/settings_hover.png" id="24_settings_hover"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/menu/settings_pressed.png" id="25_settings_pressed"]
+[ext_resource type="Texture2D" path="res://assets/processed/ui/menu/settings_focus.png" id="26_settings_focus"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+shader = ExtResource("9_water_shader")
+shader_parameter/current_intensity = 0.38
+shader_parameter/animation_speed = 2.6
+shader_parameter/wave_frequency = 0.8
+shader_parameter/detail_opacity = 0.10
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+theme = ExtResource("6_theme")
+script = ExtResource("1_menu")
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_background")
+
+[node name="LeftGrass" type="TextureRect" parent="Background"]
+texture_filter = 1
+mouse_filter = 2
+texture_repeat = 2
+texture = ExtResource("7_grass")
+stretch_mode = 1
+
+[node name="Water" type="TextureRect" parent="Background"]
+material = SubResource("ShaderMaterial_water")
+texture_filter = 1
+mouse_filter = 2
+texture_repeat = 2
+texture = ExtResource("8_water")
+stretch_mode = 1
+
+[node name="RightGrass" type="TextureRect" parent="Background"]
+texture_filter = 1
+mouse_filter = 2
+texture_repeat = 2
+texture = ExtResource("7_grass")
+stretch_mode = 1
+
+[node name="LeftShore" type="TextureRect" parent="Background"]
+texture_filter = 1
+mouse_filter = 2
+texture_repeat = 2
+texture = ExtResource("10_left_shore")
+stretch_mode = 1
+
+[node name="RightShore" type="TextureRect" parent="Background"]
+texture_filter = 1
+mouse_filter = 2
+texture_repeat = 2
+texture = ExtResource("11_right_shore")
+stretch_mode = 1
+
+[node name="ShrubLeft" type="Sprite2D" parent="Background"]
+texture_filter = 1
+scale = Vector2(1.45, 1.45)
+texture = ExtResource("12_shrub")
+
+[node name="FlowersLeft" type="Sprite2D" parent="Background"]
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("13_flowers")
+
+[node name="RockLeft" type="Sprite2D" parent="Background"]
+texture_filter = 1
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("14_rock")
+
+[node name="ShrubRight" type="Sprite2D" parent="Background"]
+texture_filter = 1
+scale = Vector2(1.45, 1.45)
+texture = ExtResource("12_shrub")
+
+[node name="FlowersRight" type="Sprite2D" parent="Background"]
+texture_filter = 1
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("13_flowers")
+
+[node name="RockRight" type="Sprite2D" parent="Background"]
+texture_filter = 1
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("14_rock")
+
+[node name="BoatLeft" type="Sprite2D" parent="Background"]
+texture_filter = 1
+texture = ExtResource("16_boat_left")
+
+[node name="BoatRight" type="Sprite2D" parent="Background"]
+texture_filter = 1
+texture = ExtResource("17_boat_right")
+
+[node name="Plane" type="Sprite2D" parent="Background"]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("15_plane")
+
+[node name="ContrastOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.027, 0.045, 0.14)
+
+[node name="MainContent" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Logo" type="TextureRect" parent="MainContent"]
+custom_minimum_size = Vector2(760, 418)
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 30.0
+offset_right = 380.0
+offset_bottom = 448.0
+grow_horizontal = 2
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("18_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Buttons" type="VBoxContainer" parent="MainContent"]
+custom_minimum_size = Vector2(500, 230)
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.44
+anchor_right = 0.5
+anchor_bottom = 0.44
+offset_left = -250.0
+offset_top = 0.0
+offset_right = 250.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Start" type="TextureButton" parent="MainContent/Buttons"]
+custom_minimum_size = Vector2(500, 105)
+layout_mode = 2
+texture_filter = 1
+focus_neighbor_bottom = NodePath("../Settings")
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = ExtResource("19_start_normal")
+texture_pressed = ExtResource("21_start_pressed")
+texture_hover = ExtResource("20_start_hover")
+texture_focused = ExtResource("22_start_focus")
+script = ExtResource("3_button")
+
+[node name="Settings" type="TextureButton" parent="MainContent/Buttons"]
+custom_minimum_size = Vector2(500, 105)
+layout_mode = 2
+texture_filter = 1
+focus_neighbor_top = NodePath("../Start")
+ignore_texture_size = true
+stretch_mode = 5
+texture_normal = ExtResource("23_settings_normal")
+texture_pressed = ExtResource("25_settings_pressed")
+texture_hover = ExtResource("24_settings_hover")
+texture_focused = ExtResource("26_settings_focus")
+script = ExtResource("3_button")
+
+[node name="SettingsMenu" parent="." instance=ExtResource("5_settings_menu")]
+z_index = 10
+
+[node name="WindowController" type="Node" parent="."]
+script = ExtResource("4_window")
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.005, 0.01, 0.02, 1)

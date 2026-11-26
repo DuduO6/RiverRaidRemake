@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/debug_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_debug"]
+bg_color = Color(0.02, 0.04, 0.06, 0.72)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="DebugHUD" type="PanelContainer"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 355.0
+offset_bottom = 325.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_debug")
+script = ExtResource("1_hud")
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 5
+
+[node name="Metrics" type="Label" parent="Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Estado: ALIVE (COLLISION)\nColisões: 0\nProjéteis: 0/6\nInimigos: 0 (B:0 H:0 A:0)\nDestruídos: 0\nPostos: 0 | destruídos: 0\nPróximo posto: 1200 px\nPontes: 0 | destruídas: 0 | próxima: 6000 px\nIlhas: 0 | próxima: 3500 px\nCheckpoint: START | desde: 0 px | total: 0\nConsumo: 1.00/s | abastecendo: NÃO\nVelocidade: 210 px/s\nSegmentos: 0\nDistância: 0 px"

@@ -1,0 +1,23 @@
+RIVER RAID — AUDIO SOURCE AND LICENSE RECORD
+
+Collection:
+The Essential Retro Video Game Sound Effects Collection [512 sounds]
+
+Author:
+Juhani Junkala (SubspaceAudio)
+
+Original source:
+https://opengameart.org/content/512-sound-effects-8-bit-style
+
+License declared by the original source:
+Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The original INFO.txt from the upstream archive was not present among the files
+copied into this Godot project. The received directory contained 512 WAV files
+and Godot-generated .import metadata only. This record preserves the verified
+authorship, source and license without pretending to reproduce the missing
+upstream document verbatim.
+
+The 15 WAV files retained by this project are listed in ../README.md together
+with their original names, final names and runtime treatment.
