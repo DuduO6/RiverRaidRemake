@@ -135,7 +135,7 @@ func _validate_boat_resources(boat: Boat) -> void:
 	_check(frames.get_frame_texture(&"left", 0).get_size() == Vector2(80, 40), "boat frame dimensions")
 	_check(_has_transparency(frames.get_frame_texture(&"left", 0).get_image()), "boat transparency")
 	_check(boat.animated_sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "boat nearest filtering")
-	_check((boat.collision_shape.shape as RectangleShape2D).size == Vector2(64, 32), "boat collision excludes wake")
+	_check((boat.collision_shape.shape as RectangleShape2D).size == Vector2(58, 24), "boat collision follows hull")
 
 
 func _validate_helicopter_resources(helicopter: Helicopter) -> void:
@@ -162,7 +162,7 @@ func _validate_station_resources(station: FuelStation) -> void:
 	_check(sprite != null and sprite.texture.get_size() == Vector2(92, 81), "static fuel sprite dimensions")
 	_check(sprite.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "fuel nearest filtering")
 	_check(_has_transparency(sprite.texture.get_image()), "fuel transparency")
-	_check((station.collision_shape.shape as RectangleShape2D).size == Vector2(76, 72), "fuel projectile collision")
+	_check((station.collision_shape.shape as RectangleShape2D).size == Vector2(90, 78), "fuel projectile collision")
 	_check((station.refill_collision_shape.shape as RectangleShape2D).size == Vector2(92, 120), "fuel refill area")
 	_check(is_equal_approx(station.explosion_effect.effect_scale, 1.05), "fuel explosion scale preserved")
 

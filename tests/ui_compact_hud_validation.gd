@@ -60,7 +60,8 @@ func _validate_reference_layout(main: GameManager, game_hud: GameHUD, fuel_hud: 
 
 func _validate_responsive_layout(main: GameManager, game_hud: GameHUD, fuel_hud: FuelHUD) -> void:
 	for test_size: Vector2i in [
-		Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080),
+		Vector2i(800, 600), Vector2i(1024, 768), Vector2i(1280, 720),
+		Vector2i(1600, 900), Vector2i(1920, 1080),
 		Vector2i(1920, 1200), Vector2i(2560, 1440), Vector2i(4096, 2560),
 	]:
 		root.size = test_size

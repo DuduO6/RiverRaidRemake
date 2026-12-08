@@ -43,7 +43,7 @@ func _validate_modular_geometry() -> void:
 	bridge.configure(Vector2(500.0, 1100.0), &"modular_test", 100.0, 1.0)
 	var narrow_modules: int = bridge.center_module_count
 	_check(is_equal_approx(bridge.bridge_width, 680.0), "narrow physical width remains river plus overlap")
-	_check(is_equal_approx(bridge.get_collision_half_size().y * 2.0, 48.0), "collision thickness remains 48")
+	_check(is_equal_approx(bridge.get_collision_half_size().y * 2.0, 74.0), "collision follows visible bridge deck")
 	_check(bridge.maximum_health == 1 and bridge.future_score_value == 500, "health and score rules unchanged")
 	_check(narrow_modules == 21, "narrow bridge uses integer center modules")
 	_validate_visual_connections(bridge, Vector2(500.0, 1100.0), "narrow")

@@ -6,6 +6,8 @@ extends CenterContainer
 const REFERENCE_MAIN_WIDTH: float = 780.0
 const REFERENCE_FUEL_WIDTH: float = 360.0
 const COMPACT_HEIGHT: float = 72.0
+const ROW_GAP: float = 12.0
+const SIDE_MARGIN: float = 16.0
 
 @export var score_manager_path: NodePath
 @export var high_score_manager_path: NodePath
@@ -43,11 +45,19 @@ func _refresh_all() -> void:
 
 func _apply_compact_layout() -> void:
 	var viewport_width: float = GameDimensions.viewport_size(self).x
-	var width_factor: float = clampf(viewport_width / GameDimensions.REFERENCE_SIZE.x, 0.82, 1.0)
-	main_panel.custom_minimum_size = Vector2(roundf(REFERENCE_MAIN_WIDTH * width_factor), COMPACT_HEIGHT)
+	var reference_panels_width: float = REFERENCE_MAIN_WIDTH + REFERENCE_FUEL_WIDTH
+	var available_panels_width: float = maxf(viewport_width - SIDE_MARGIN * 2.0 - ROW_GAP, 1.0)
+	var width_factor: float = minf(available_panels_width / reference_panels_width, 1.0)
+	main_panel.custom_minimum_size = Vector2(
+		roundf(REFERENCE_MAIN_WIDTH * width_factor),
+		COMPACT_HEIGHT
+	)
 	var fuel_hud: FuelHUD = hud_row.get_node_or_null("FuelHUD") as FuelHUD
 	if fuel_hud != null:
-		fuel_hud.custom_minimum_size = Vector2(roundf(REFERENCE_FUEL_WIDTH * width_factor), COMPACT_HEIGHT)
+		fuel_hud.custom_minimum_size = Vector2(
+			roundf(REFERENCE_FUEL_WIDTH * width_factor),
+			COMPACT_HEIGHT
+		)
 
 
 func get_main_panel_rect() -> Rect2:

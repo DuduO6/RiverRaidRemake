@@ -56,6 +56,7 @@ func configure(
 	global_position.x = (left_edge + right_edge) * 0.5
 	var rectangle: RectangleShape2D = collision_shape.shape as RectangleShape2D
 	rectangle.size = Vector2(bridge_width, effective_thickness)
+	collision_shape.position.y = -7.0 * dimension_scale
 	_configure_modular_visual()
 	_sync_visual_state()
 	monitoring = not is_destroyed

@@ -1,3 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Generated desktop release artifacts belong in GitHub Releases.
+/*.exe
+/*-macOS.zip

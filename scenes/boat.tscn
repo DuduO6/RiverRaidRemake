@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/processed/boat/boat_right.png" id="4_right"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_boat"]
-size = Vector2(64, 32)
+size = Vector2(58, 24)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_boat"]
 animations = [{
@@ -38,4 +38,5 @@ sprite_frames = SubResource("SpriteFrames_boat")
 animation = &"right"
 
 [node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-3, -1)
 shape = SubResource("RectangleShape2D_boat")

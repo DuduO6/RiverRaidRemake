@@ -9,12 +9,13 @@
 [ext_resource type="Texture2D" path="res://assets/processed/bridge/bridge_right_destroyed.png" id="7_right_destroyed"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bridge"]
-size = Vector2(800, 48)
+size = Vector2(800, 74)
 
 [node name="Bridge" type="Area2D"]
 collision_layer = 8
 collision_mask = 1
 script = ExtResource("1_bridge")
+thickness = 74.0
 
 [node name="Visual" type="Node2D" parent="."]
 
@@ -45,6 +46,7 @@ texture_filter = 1
 texture = ExtResource("7_right_destroyed")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_bridge")
 
 [node name="ExplosionEffect" parent="." instance=ExtResource("2_explosion")]

@@ -72,5 +72,7 @@ func get_visual_direction() -> StringName:
 func _update_visual_direction() -> void:
 	if horizontal_direction < 0.0:
 		animated_sprite.animation = &"left"
+		collision_shape.position.x = 3.0
 	elif horizontal_direction > 0.0:
 		animated_sprite.animation = &"right"
+		collision_shape.position.x = -3.0

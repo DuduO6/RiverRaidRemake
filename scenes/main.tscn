@@ -64,6 +64,7 @@ script = ExtResource("19_coordinator")
 
 [node name="Projectiles" type="Node2D" parent="."]
 z_index = 10
+process_physics_priority = 100
 script = ExtResource("9_projectiles")
 bullet_scene = ExtResource("10_bullet")
 player_path = NodePath("../Player")
